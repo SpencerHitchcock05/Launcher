@@ -1,5 +1,6 @@
 #include <iostream>
 #include <SDL2/SDL.h>
+#include "App.h"
 
 int main(int, char**) {
     std::cout << "Hello WOrleds" << std::endl;
@@ -20,7 +21,7 @@ int main(int, char**) {
         return 1;
     }
 
-    SDL_RenderSetLogicalSize(ren, 640, 480);
+    App app(win, ren);
 
     bool running = true;
     while (running) {
@@ -31,9 +32,8 @@ int main(int, char**) {
             }
         }
 
-        SDL_SetRenderDrawColor(ren, 0, 0, 0, 255);  
-        SDL_RenderClear(ren);
-        SDL_RenderPresent(ren);
+        app.run();
+        
     }
 
     SDL_DestroyRenderer(ren);
