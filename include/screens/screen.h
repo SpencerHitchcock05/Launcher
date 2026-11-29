@@ -4,12 +4,14 @@
 #include "App.h"
 #include "util/utils.h"
 
-class Screen {
+class screen {
 public:
-    Screen(App* app, SDL_Renderer* ren);
+    screen(App* app, SDL_Renderer* ren);
     void render();
 private:
     App* app;
     SDL_Renderer* renderer;
     std::vector<Drawable*> drawables;
+protected:
+    void addDrawable(Drawable* d);
 };

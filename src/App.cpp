@@ -1,7 +1,7 @@
 #include <SDL2/SDL.h>
 #include "App.h"
 #include "draw/draw_basic.h"
-#include "screens/Screen.h"
+#include "screens/main_screen.h"
 
 App::App(SDL_Window* win, SDL_Renderer* ren) : window(win), renderer(ren) {
     SDL_RenderSetLogicalSize(ren, 640, 480);
@@ -10,6 +10,6 @@ App::App(SDL_Window* win, SDL_Renderer* ren) : window(win), renderer(ren) {
 }
 
 void App::run() {
-    Screen screen(this, renderer);
+    main_screen screen(this, renderer);
     screen.render();
 };

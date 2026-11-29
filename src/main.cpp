@@ -1,5 +1,6 @@
 #include <iostream>
 #include <SDL2/SDL.h>
+#include <SDL2/SDL_ttf.h>
 #include "App.h"
 
 int main(int, char**) {
@@ -7,6 +8,12 @@ int main(int, char**) {
 
     if (SDL_Init(SDL_INIT_VIDEO) != 0) {
         std::cerr << "SDL_Init Error: " << SDL_GetError() << std::endl;
+        return 1;
+    }
+
+    if (TTF_Init() != 0) {
+        std::cerr << "TTF_Init Error: " << SDL_GetError() << std::endl;
+        SDL_Quit();
         return 1;
     }
 
