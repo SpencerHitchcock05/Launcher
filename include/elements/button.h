@@ -17,6 +17,10 @@ public:
     void setFocused(bool f) { focused = f; }
     bool isFocused() const { return focused; }
 
+    void setPosition(int nx, int ny) { x = nx; y = ny; }
+    int width() const { return w; }
+    int height() const { return h; }
+
     std::function<void()> onClick;
 
 private:
