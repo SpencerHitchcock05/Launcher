@@ -32,15 +32,7 @@ int main(int, char**) {
 
     bool running = true;
     while (running) {
-        SDL_Event event;
-        while (SDL_PollEvent(&event)) {
-            if (event.type == SDL_QUIT) {
-                running = false;
-            }
-        }
-
-        app.run();
-        
+        running = app.run();
     }
 
     SDL_DestroyRenderer(ren);

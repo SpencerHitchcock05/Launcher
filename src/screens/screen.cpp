@@ -4,7 +4,7 @@
 #include <SDL2/SDL.h>
 #include <vector>
 
-screen::screen(App* app, SDL_Renderer* ren) : app(app), renderer(ren) {}
+screen::screen(SDL_Renderer* ren) : renderer(ren) {}
 
 void screen::render() {
     SDL_SetRenderDrawColor(renderer, 0, 0, 0, 255);
@@ -14,6 +14,8 @@ void screen::render() {
     }
     SDL_RenderPresent(renderer);
 }
+
+void screen::handleInput(Input input) {}
 
 void screen::addDrawable(Drawable* d) {
     drawables.push_back(d);

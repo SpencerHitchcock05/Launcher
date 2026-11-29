@@ -9,5 +9,5 @@
 
 class main_screen : public screen {
 public:
-    main_screen(App* app, SDL_Renderer* ren);
+    main_screen(SDL_Renderer* ren);
 };

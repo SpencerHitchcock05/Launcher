@@ -6,10 +6,10 @@
 
 class screen {
 public:
-    screen(App* app, SDL_Renderer* ren);
+    screen(SDL_Renderer* ren);
     void render();
+    void handleInput(Input input);
 private:
-    App* app;
     SDL_Renderer* renderer;
     std::vector<Drawable*> drawables;
 protected:

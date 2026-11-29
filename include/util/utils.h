@@ -10,3 +10,14 @@ public:
     virtual void draw(SDL_Renderer* ren) = 0;
     virtual ~Drawable() = default;
 };
+
+enum class Input {
+    NONE,
+    QUIT,
+    LEFT,
+    RIGHT,
+    UP,
+    DOWN,
+    ENTER,
+    ESCAPE
+};

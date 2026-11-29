@@ -10,7 +10,7 @@
 #include <vector>
 
 
-main_screen::main_screen(App* app, SDL_Renderer* ren) : screen(app, ren) {
+main_screen::main_screen(SDL_Renderer* ren) : screen(ren) {
     TTF_Font* font = loadFont("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", 24);
 
     button_carousel* carousel = new button_carousel{40, 100, 560, 80};
