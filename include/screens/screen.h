@@ -1,8 +1,9 @@
 #pragma once
 #include <SDL2/SDL.h>
 #include <vector>   
-#include "App.h"
+#include "structures/drawable.h"
 #include "util/utils.h"
+#include "App.h"
 
 class screen {
 public:
@@ -11,7 +12,7 @@ public:
     void handleInput(Input input);
 private:
     SDL_Renderer* renderer;
-    std::vector<Drawable*> drawables;
+    std::vector<drawable*> drawables;
 protected:
-    void addDrawable(Drawable* d);
+    void addDrawable(drawable* d);
 };

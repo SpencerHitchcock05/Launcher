@@ -20,3 +20,42 @@ main_screen::main_screen(SDL_Renderer* ren) : screen(ren) {
 
     addDrawable(carousel);
 }
+
+void main_screen::addFocusable(focusable_drawable* d) {
+    if (!d) return;
+    focusables.push_back(d);
+    if (focusables.size() == 1) {      // first item added gets focus
+        focus = 0;
+        d->setFocused(true);
+    }
+    addDrawable(d);
+}
+
+void main_screen::addFocusables(std::vector<focusable_drawable*>* d) {
+    for (focusable_drawable* fd : *d) {
+        addFocusable(fd);
+    }
+}
+
+void main_screen::setFocus(int index) {
+    if (focusables.empty()) return;
+    if (focus == index || index < 0 || index >= (int)focusables.size()) return;
+    focusables[focus]->setFocused(false);
+    focus = index;
+    focusables[focus]->setFocused(true);
+}
+
+void main_screen::focusNext() {
+    if (focusables.empty() || focus >= (int)focusables.size() - 1) return;
+    setFocus(focus + 1);
+}
+
+void main_screen::focusPrev() {
+    if (focusables.empty() || focus <= 0) return;
+    setFocus(focus - 1);           
+}             
+
+void main_screen::clickFocused() {
+    if (focusables.empty()) return;
+    focusables[focus]->onClick();
+}

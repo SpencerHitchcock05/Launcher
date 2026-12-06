@@ -2,8 +2,9 @@
 #include <SDL2/SDL.h>
 #include <vector>
 #include "elements/button.h"
+#include "structures/focusable_container.h"
 
-class button_carousel : public Drawable{
+class button_carousel : public focusable_container {
 public:
     button_carousel(int x, int y, int w, int h, int spacing = 10);
 
