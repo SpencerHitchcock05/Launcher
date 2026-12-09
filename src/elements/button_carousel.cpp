@@ -6,7 +6,6 @@ button_carousel::button_carousel(int x, int y, int w, int h, int spacing)
 
 void button_carousel::addButton(const button& b) {
     buttons.push_back(b);
-    if (buttons.size() == 1) buttons[0].setFocused(true);
 }
 
 int button_carousel::contentLeft(int index) const {
@@ -33,8 +32,18 @@ void button_carousel::ensureFocusVisible() {
     scrollX = std::clamp(scrollX, 0, maxScroll);
 }
 
+void button_carousel::setFocused(bool f) {
+    focused = f;
+    if (focused && !buttons.empty()) {
+        buttons[focus].setFocused(true);
+        ensureFocusVisible();
+    } else if (!focused && !buttons.empty()) {
+        buttons[focus].setFocused(false);
+    }
+}
+
 void button_carousel::setFocus(int index) {
-    if (buttons.empty()) return;
+    if (buttons.empty() || !isFocused()) return;
     index = std::clamp(index, 0, (int)buttons.size() - 1);
     buttons[focus].setFocused(false);
     focus = index;
@@ -43,17 +52,17 @@ void button_carousel::setFocus(int index) {
 }
 
 void button_carousel::focusNext() {
-    if (buttons.empty()) return;
+    if (buttons.empty() || !isFocused()) return;
     setFocus(std::min(focus + 1, (int)buttons.size() - 1));
 }
 
 void button_carousel::focusPrev() {
-    if (buttons.empty()) return;
+    if (buttons.empty() || !isFocused()) return;
     setFocus(std::max(focus - 1, 0));
 }
 
 void button_carousel::clickFocused() {
-    if (!buttons.empty()) buttons[focus].click();
+    if (!buttons.empty() && isFocused()) buttons[focus].click();
 }
 
 void button_carousel::draw(SDL_Renderer* ren) {

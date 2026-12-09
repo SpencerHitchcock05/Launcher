@@ -1,3 +1,4 @@
+#pragma once
 #include "util/utils.h"
 
 class input_handler {

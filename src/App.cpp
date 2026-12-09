@@ -8,6 +8,8 @@ App::App(SDL_Window* win, SDL_Renderer* ren) : window(win), renderer(ren) {
     SDL_RenderSetLogicalSize(ren, 640, 480);
     SDL_SetRenderDrawColor(ren, 0, 0, 0, 255);  
     SDL_RenderClear(ren);
+
+    currentScreen = new main_screen(renderer);
 }
 
 bool App::run() {
@@ -15,9 +17,8 @@ bool App::run() {
     Input event = input.pollEvent();
     if (event == Input::QUIT) return false;
 
-    main_screen screen(renderer);
-    screen.handleInput(event);
-    screen.render();
+    currentScreen->handleInput(event);
+    currentScreen->render();
 
     return true;
 };

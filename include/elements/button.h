@@ -15,6 +15,9 @@ public:
     bool contains(int px, int py) const;
     void click();                       // calls onClick if one is set
 
+    void focusNext() override {}
+    void focusPrev() override {}
+
     void setPosition(int nx, int ny) { x = nx; y = ny; }
     int width() const { return w; }
     int height() const { return h; }

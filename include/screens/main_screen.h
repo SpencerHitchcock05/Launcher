@@ -1,9 +1,8 @@
 #pragma once
-#include "screen.h"
-#include "elements/button.h"
 #include <SDL2/SDL.h>
 #include <SDL2/SDL_ttf.h>
-#include "App.h"
+#include "screen.h"
+#include "elements/button.h"
 #include "structures/focusable_drawable.h"
 
 class main_screen : public screen {
@@ -18,6 +17,8 @@ public:
     void clickFocused();
 
     int focusIndex() const { return focus; }
+
+    void handleInput(Input input) override;
 private:
     int focus;
     std::vector<focusable_drawable*> focusables;

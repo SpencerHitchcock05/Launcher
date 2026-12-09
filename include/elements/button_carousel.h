@@ -12,8 +12,7 @@ public:
 
     void draw(SDL_Renderer* ren) override;
 
-    void setFocused(bool f) { focused = f; }
-    bool isFocused() const { return focused; }
+    void setFocused(bool f) override;
 
     void setFocus(int index);
     void focusNext();
@@ -27,8 +26,6 @@ private:
     int contentLeft(int index) const;   
     int contentWidth() const;
     void ensureFocusVisible();
-
-    bool focused = false;
 
     int x, y, w, h;
     int spacing;

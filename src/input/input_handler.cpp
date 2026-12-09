@@ -19,7 +19,7 @@ Input input_handler::pollEvent() {
                         case SDLK_DOWN:  return Input::DOWN;
                         case SDLK_RETURN:
                         case SDLK_KP_ENTER:
-                            return Input::ENTER;
+                            return Input::SELECT;
                         case SDLK_ESCAPE:
                             return Input::ESCAPE;
                     }

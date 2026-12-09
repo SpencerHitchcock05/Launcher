@@ -18,7 +18,24 @@ main_screen::main_screen(SDL_Renderer* ren) : screen(ren) {
     for (const char* name : {"NES", "SNES", "Game Boy", "Genesis", "GBA"})
             carousel->addButton(button(0, 0, 160, 60, Color{50, 50, 70}, name, font));
 
-    addDrawable(carousel);
+    button_carousel* carousel2 = new button_carousel{40, 300, 560, 80};
+
+    for (const char* name : {"NES", "SNES", "Game Boy", "Genesis", "GBA"})
+            carousel2->addButton(button(0, 0, 160, 60, Color{50, 50, 70}, name, font));
+
+    addFocusable(carousel);
+    addFocusable(carousel2);
+}
+
+void main_screen::handleInput(Input input) {
+    switch (input) {
+        case Input::UP:    focusPrev(); break;
+        case Input::DOWN:  focusNext(); break;
+        case Input::LEFT:  if (!focusables.empty()) focusables[focus]->focusPrev(); break;
+        case Input::RIGHT: if (!focusables.empty()) focusables[focus]->focusNext(); break;
+        case Input::SELECT: clickFocused(); break;
+        default: break;
+    }
 }
 
 void main_screen::addFocusable(focusable_drawable* d) {
@@ -46,13 +63,13 @@ void main_screen::setFocus(int index) {
 }
 
 void main_screen::focusNext() {
-    if (focusables.empty() || focus >= (int)focusables.size() - 1) return;
-    setFocus(focus + 1);
+    if (focusables.empty()) return;
+    setFocus(std::min(focus + 1, (int)focusables.size() - 1));
 }
 
 void main_screen::focusPrev() {
-    if (focusables.empty() || focus <= 0) return;
-    setFocus(focus - 1);           
+    if (focusables.empty()) return;
+    setFocus(std::max(focus - 1, 0));          
 }             
 
 void main_screen::clickFocused() {

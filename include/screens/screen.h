@@ -3,13 +3,12 @@
 #include <vector>   
 #include "structures/drawable.h"
 #include "util/utils.h"
-#include "App.h"
 
 class screen {
 public:
     screen(SDL_Renderer* ren);
     void render();
-    void handleInput(Input input);
+    virtual void handleInput(Input input);
 private:
     SDL_Renderer* renderer;
     std::vector<drawable*> drawables;

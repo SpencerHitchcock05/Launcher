@@ -12,6 +12,6 @@ enum class Input {
     RIGHT,
     UP,
     DOWN,
-    ENTER,
+    SELECT,
     ESCAPE
 };
